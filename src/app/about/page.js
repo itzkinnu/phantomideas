@@ -1,4 +1,5 @@
 import About from "@/components/sections/About";
+import Beliefs from "@/components/sections/Beliefs";
 import Container from "@/components/ui/Container";
 
 export const metadata = {
@@ -10,6 +11,7 @@ export default function AboutPage() {
   return (
     <Container as="main" className="flex-1">
       <About />
+      <Beliefs />
     </Container>
   );
 }

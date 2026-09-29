@@ -1,0 +1,21 @@
+import { Suspense } from "react";
+import Showreel from "@/components/sections/Showreel";
+import WorkBrowser, { WorkBrowserView } from "@/components/sections/WorkBrowser";
+import Container from "@/components/ui/Container";
+
+export const metadata = {
+  title: "Work — Phantom",
+  description: "Ideas that took the shape of films, books, campaigns and more.",
+};
+
+export default function WorkPage() {
+  return (
+    <Container as="main" className="flex-1">
+      <Showreel />
+      {/* The prerendered HTML shows the full list; the URL filters apply once the page hydrates */}
+      <Suspense fallback={<WorkBrowserView />}>
+        <WorkBrowser />
+      </Suspense>
+    </Container>
+  );
+}

@@ -1,16 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
 import SwatLogo from "@/components/ui/SwatLogo";
 
 const Hero = () => (
-  <section id="swat" className="bg-black text-white lg:mb-[min(1.88vw,36px)] lg:aspect-1800/894">
+  <section id="swat" className="bg-black text-white lg:mb-[min(3.18vw,61px)] lg:aspect-1800/894">
     <div className="px-6 py-16 sm:px-10 sm:py-20 lg:pb-0 lg:pl-[6.44%] lg:pr-[6.44%] lg:pt-[12.83%]">
       <FadeIn>
         <SwatLogo className="w-56 sm:w-72 lg:w-[29.39%]" />
       </FadeIn>
 
       <FadeIn delay={150} className="mt-14 sm:mt-20 lg:mt-[11.93%]">
-        <a href="#contact" className="group inline-block text-2xl font-bold sm:text-3xl lg:text-[min(2.5vw,48px)]">
+        <Link href="/contact" className="group inline-block text-2xl font-bold sm:text-3xl lg:text-[min(2.5vw,48px)]">
           Stuck?
           <br />
           <span className="inline-flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -23,7 +24,7 @@ const Hero = () => (
               className="h-auto w-12 transition-transform duration-500 ease-reveal group-hover:translate-x-3 lg:w-[min(4.2vw,80px)]"
             />
           </span>
-        </a>
+        </Link>
       </FadeIn>
     </div>
   </section>

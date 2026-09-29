@@ -7,13 +7,16 @@ const PARAGRAPHS = [
 ];
 
 const About = ({ labelHref }) => (
-  <section id="about" className="scroll-mt-6 pt-14 lg:pt-[min(4.64vw,89px)]">
+  <section id="about" className="scroll-mt-6 pt-14 lg:pt-[min(3.33vw,64px)]">
     <FadeIn>
       <SectionLabel href={labelHref}>About us</SectionLabel>
     </FadeIn>
 
     <div className="pt-20 lg:px-[5.83%] lg:pt-[min(8.9vw,173px)]">
-      <FadeIn as="h2" className="text-4xl font-bold sm:text-5xl lg:text-[min(4.43vw,85px)]">
+      <FadeIn
+        as="h2"
+        className="text-4xl font-bold sm:text-5xl lg:text-[min(4.43vw,85px)]"
+      >
         What is Phantom?
       </FadeIn>
 

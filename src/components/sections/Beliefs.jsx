@@ -1,14 +1,16 @@
-import Image from "next/image";
 import FadeIn from "@/components/ui/FadeIn";
+import MediaCard from "@/components/ui/MediaCard";
+import WarpGrid from "@/components/ui/WarpGrid";
 
-// Placeholder imagery until the real belief cards are designed
+// Placeholder imagery until the real belief cards are designed.
+// Add `video: "/videos/<file>.mp4"` to a card to play it muted on hover.
 const CARDS = [
-  { src: "/images/beliefs/belief-1.webp", alt: "A silhouette dissolving into mist in a dark studio" },
-  { src: "/images/beliefs/belief-2.webp", alt: "Hands pulling a glowing thread out of fog" },
-  { src: "/images/beliefs/belief-3.webp", alt: "A brutalist skyscraper rising out of morning fog" },
-  { src: "/images/beliefs/belief-4.webp", alt: "A typewriter page curling into smoke" },
-  { src: "/images/beliefs/belief-5.webp", alt: "A still ghost-like figure in a blurred city crowd" },
-  { src: "/images/beliefs/belief-6.webp", alt: "A chess pawn casting the shadow of a king" },
+  { image: "/images/beliefs/belief-1.webp", alt: "A silhouette dissolving into mist in a dark studio" },
+  { image: "/images/beliefs/belief-2.webp", alt: "Hands pulling a glowing thread out of fog" },
+  { image: "/images/beliefs/belief-3.webp", alt: "A brutalist skyscraper rising out of morning fog" },
+  { image: "/images/beliefs/belief-4.webp", alt: "A typewriter page curling into smoke" },
+  { image: "/images/beliefs/belief-5.webp", alt: "A still ghost-like figure in a blurred city crowd" },
+  { image: "/images/beliefs/belief-6.webp", alt: "A chess pawn casting the shadow of a king" },
 ];
 
 const Beliefs = () => (
@@ -24,20 +26,16 @@ const Beliefs = () => (
       </p>
     </FadeIn>
 
-    <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:mt-[min(4.43vw,85px)] lg:grid-cols-3 lg:gap-x-[min(4.43vw,85px)] lg:gap-y-[min(4.53vw,87px)]">
-      {CARDS.map(({ src, alt }, i) => (
-        <FadeIn as="li" key={src} delay={(i % 3) * 120} className="overflow-hidden bg-placeholder">
-          <Image
-            src={src}
-            alt={alt}
-            width={944}
-            height={1104}
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            className="aspect-472/552 h-auto w-full object-cover transition-transform duration-1200 ease-reveal hover:scale-[1.04]"
-          />
+    <WarpGrid
+      as="ul"
+      className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:mt-[min(4.43vw,85px)] lg:grid-cols-3 lg:gap-x-[min(4.43vw,85px)] lg:gap-y-[min(4.53vw,87px)]"
+    >
+      {CARDS.map((card, i) => (
+        <FadeIn as="li" key={card.image} delay={(i % 3) * 120}>
+          <MediaCard {...card} width={944} height={1104} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-472/552" />
         </FadeIn>
       ))}
-    </ul>
+    </WarpGrid>
   </section>
 );
 
