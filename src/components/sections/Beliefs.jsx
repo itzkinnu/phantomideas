@@ -4,13 +4,14 @@ import WarpGrid from "@/components/ui/WarpGrid";
 
 // Placeholder imagery until the real belief cards are designed.
 // Add `video: "/videos/<file>.mp4"` to a card to play it muted on hover.
+// TODO: cards 2, 4 and 6 use dummy sample clips (public/videos/demo-*.mp4) — replace with real footage.
 const CARDS = [
   { image: "/images/beliefs/belief-1.webp", alt: "A silhouette dissolving into mist in a dark studio" },
-  { image: "/images/beliefs/belief-2.webp", alt: "Hands pulling a glowing thread out of fog" },
+  { image: "/images/beliefs/belief-2.webp", alt: "Hands pulling a glowing thread out of fog", video: "/videos/demo-1.mp4" },
   { image: "/images/beliefs/belief-3.webp", alt: "A brutalist skyscraper rising out of morning fog" },
-  { image: "/images/beliefs/belief-4.webp", alt: "A typewriter page curling into smoke" },
+  { image: "/images/beliefs/belief-4.webp", alt: "A typewriter page curling into smoke", video: "/videos/demo-2.mp4" },
   { image: "/images/beliefs/belief-5.webp", alt: "A still ghost-like figure in a blurred city crowd" },
-  { image: "/images/beliefs/belief-6.webp", alt: "A chess pawn casting the shadow of a king" },
+  { image: "/images/beliefs/belief-6.webp", alt: "A chess pawn casting the shadow of a king", video: "/videos/demo-3.mp4" },
 ];
 
 const Beliefs = () => (

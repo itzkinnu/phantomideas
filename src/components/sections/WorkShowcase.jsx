@@ -63,7 +63,7 @@ const WorkShowcase = ({
           {detailHref ? (
             <Link
               href={detailHref}
-              className="transition-opacity duration-300 hover:opacity-60"
+              className="inline-block transition-opacity duration-300 hover:opacity-60"
             >
               {title}
             </Link>
