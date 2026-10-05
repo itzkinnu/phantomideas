@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { asset } from "@/lib/asset";
 
 // "More information ⌄" toggle revealing the project facts, animated by grid-row height
 const MoreInformation = ({ details }) => {
@@ -19,7 +20,7 @@ const MoreInformation = ({ details }) => {
       >
         More information
         <Image
-          src="/images/chevron-down.svg"
+          src={asset("/images/chevron-down.svg")}
           alt=""
           width={30.1213}
           height={17.182}

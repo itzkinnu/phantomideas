@@ -1,8 +1,9 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 const SwatLogo = ({ className = "" }) => (
   <Image
-    src="/images/banner-logo.svg"
+    src={asset("/images/banner-logo.svg")}
     alt="Phantom S.W.A.T."
     width={461}
     height={189}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import PlayButton from "@/components/ui/PlayButton";
+import { asset } from "@/lib/asset";
 
 const SIZES = "(min-width: 1920px) 1800px, 94vw";
 
@@ -19,14 +20,14 @@ const WorkBanner = ({ media }) => {
     return (
       <div className="aspect-1800/894 bg-black">
         {/* Contain rather than crop, so the film is never cut off while it plays */}
-        <video src={media.src} poster={media.poster} controls autoPlay playsInline className="size-full object-contain" />
+        <video src={asset(media.src)} poster={asset(media.poster)} controls autoPlay playsInline className="size-full object-contain" />
       </div>
     );
   }
 
   const image = (
     <Image
-      src={poster}
+      src={asset(poster)}
       alt={media.alt}
       width={media.width}
       height={media.height}

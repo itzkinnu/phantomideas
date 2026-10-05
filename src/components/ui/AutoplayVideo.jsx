@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { asset } from "@/lib/asset";
 
 // Silent looping clip (GIF-like) that only plays while it's on screen
 const AutoplayVideo = ({ src, poster, alt, className = "" }) => {
@@ -24,8 +25,8 @@ const AutoplayVideo = ({ src, poster, alt, className = "" }) => {
   return (
     <video
       ref={ref}
-      src={src}
-      poster={poster}
+      src={asset(src)}
+      poster={asset(poster)}
       muted
       loop
       playsInline

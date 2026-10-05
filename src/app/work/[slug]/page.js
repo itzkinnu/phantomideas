@@ -6,6 +6,7 @@ import WorkGallery from "@/components/sections/WorkGallery";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import { WORKS, getWork } from "@/data/works";
+import { asset } from "@/lib/asset";
 
 // Static export: one page per work item, and unknown slugs 404
 export const dynamicParams = false;
@@ -64,7 +65,7 @@ export default async function WorkDetailPage({ params }) {
           className="group inline-flex items-center gap-2.5 text-base transition-opacity duration-300 hover:opacity-60 md:text-xl xl:text-2xl"
         >
           <Image
-            src="/images/arrow-sm.svg"
+            src={asset("/images/arrow-sm.svg")}
             alt=""
             width={49}
             height={14.7279}

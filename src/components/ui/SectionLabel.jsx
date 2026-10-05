@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 
 const SectionLabel = ({ href, children }) => {
   const content = (
     <>
       {children}
       <Image
-        src="/images/arrow-sm.svg"
+        src={asset("/images/arrow-sm.svg")}
         alt=""
         width={49}
         height={14.7279}

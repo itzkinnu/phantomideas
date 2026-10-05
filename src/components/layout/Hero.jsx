@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
 import SwatLogo from "@/components/ui/SwatLogo";
+import { asset } from "@/lib/asset";
 
 const Hero = () => (
   <section id="swat" className="bg-black text-white lg:mb-[min(3.18vw,61px)] lg:aspect-1800/894">
@@ -17,7 +18,7 @@ const Hero = () => (
           <span className="inline-flex flex-wrap items-center gap-x-6 gap-y-3">
             We&apos;ll have ideas on your desk in 48 hours.
             <Image
-              src="/images/arrow-lg.svg"
+              src={asset("/images/arrow-lg.svg")}
               alt=""
               width={81}
               height={14.7279}

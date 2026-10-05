@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 
 /**
  * Filter dropdown: the open panel continues the button's border and overlays
@@ -44,7 +45,7 @@ const Dropdown = ({ label, options, value, onChange }) => {
       >
         <span className={`truncate ${value ? "font-bold" : ""}`}>{value || label}</span>
         <Image
-          src="/images/chevron-down.svg"
+          src={asset("/images/chevron-down.svg")}
           alt=""
           width={30.1213}
           height={17.182}

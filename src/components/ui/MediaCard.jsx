@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 
 // A source that failed to load is never asked to play again, so the poster stays up
 const isBroken = (video) => !!video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE;
@@ -46,7 +47,7 @@ const MediaCard = ({ image, alt, video, width, height, sizes, className = "" }) 
       {video && (
         <video
           ref={videoRef}
-          src={video}
+          src={asset(video)}
           muted
           loop
           playsInline
@@ -60,7 +61,7 @@ const MediaCard = ({ image, alt, video, width, height, sizes, className = "" }) 
 
       {/* Instant cut rather than a fade, matching the reference */}
       <Image
-        src={image}
+        src={asset(image)}
         alt={alt}
         width={width}
         height={height}

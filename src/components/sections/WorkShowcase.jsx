@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { asset } from "@/lib/asset";
 
 // Work item: optional section label, full-width image, then title + caption.
 // Pass `className` to override the top spacing (e.g. in the Work page list),
@@ -44,7 +45,7 @@ const WorkShowcase = ({
           aria-hidden={detailHref ? true : undefined}
         >
           <Image
-            src={image}
+            src={asset(image)}
             alt={imageAlt}
             width={imageWidth}
             height={imageHeight}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { CONTACT } from "@/data/contact";
+import { asset } from "@/lib/asset";
 
 // Static export has no server, so submissions go to a form service (Formspree,
 // Web3Forms, your own API…). Without one configured the form falls back to the
@@ -224,7 +225,7 @@ const ContactForm = () => {
         >
           {status === "sending" ? "Sending…" : "Send it"}
           <Image
-            src="/images/arrow-lg.svg"
+            src={asset("/images/arrow-lg.svg")}
             alt=""
             width={81}
             height={14.7279}
