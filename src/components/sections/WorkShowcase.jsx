@@ -17,7 +17,7 @@ const WorkShowcase = ({
   imageHeight,
   imagePosition = "center",
   title,
-  lines,
+  lines = [],
   tag,
   tagline,
   detailHref,
@@ -76,9 +76,11 @@ const WorkShowcase = ({
           {lines.map((line) => (
             <p key={line}>{line}</p>
           ))}
-          <p className="mt-[1.2em]">
-            <span className="font-extrabold">{tag}</span> {tagline}
-          </p>
+          {(tag || tagline) && (
+            <p className="mt-[1.2em]">
+              <span className="font-extrabold">{tag}</span> {tagline}
+            </p>
+          )}
         </div>
       </FadeIn>
     </section>
