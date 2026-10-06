@@ -1,5 +1,5 @@
-// Deployed under https://wpdev.perceptionsystem.in/phantom/ — set to "" for a root-domain deploy.
-const basePath = "/phantom";
+// Root-domain deploy (https://staging.phantomideas.com/). Set to "/phantom" for the wpdev subpath deploy.
+const basePath = "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
