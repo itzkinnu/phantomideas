@@ -15,7 +15,9 @@ const FALLBACK_SLIDES = [
 
 const Hero = async () => {
   const home = await getHome();
-  const slides = home?.hero?.slides?.length ? home.hero.slides : FALLBACK_SLIDES;
+  const slides = home?.hero?.slides?.length
+    ? home.hero.slides
+    : FALLBACK_SLIDES;
   return <HeroSlider slides={slides} />;
 };
 

@@ -1,5 +1,6 @@
 import WorkShowcase from "@/components/sections/WorkShowcase";
-import { getHome } from "@/lib/api";
+import { getHome, workHref } from "@/lib/api";
+import { fullSize } from "@/lib/apiUrl";
 
 // One labelled block per WordPress category/industry; the label links to the Work page filtered by it
 const FeaturedWork = async () => {
@@ -16,13 +17,13 @@ const FeaturedWork = async () => {
         id={i === 0 ? `${category.slug}-work` : undefined}
         label={i === 0 ? category.title : undefined}
         href={href}
-        image={post.featured_image.url}
+        image={fullSize(post.featured_image.url)}
         imageAlt={post.featured_image.alt || post.title}
-        imageWidth={1024}
-        imageHeight={576}
+        imageWidth={1600}
+        imageHeight={900}
         title={post.title}
         lines={post.excerpt ? [post.excerpt] : []}
-        detailHref={post.project_url || undefined}
+        detailHref={workHref(post)}
       />
     ));
   });

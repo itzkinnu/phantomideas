@@ -16,16 +16,37 @@ const WorkBanner = ({ media }) => {
   const isVideo = media.type === "video";
   const poster = isVideo ? media.poster : media.src;
 
-  if (playing) {
+  if (playing && media.embedUrl) {
     return (
       <div className="aspect-1800/894 bg-black">
-        {/* Contain rather than crop, so the film is never cut off while it plays */}
-        <video src={asset(media.src)} poster={asset(media.poster)} controls autoPlay playsInline className="size-full object-contain" />
+        <iframe
+          src={`${media.embedUrl}${media.embedUrl.includes("?") ? "&" : "?"}autoplay=1`}
+          title={media.alt || "Video"}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="size-full"
+        />
       </div>
     );
   }
 
-  const image = (
+  if (playing) {
+    return (
+      <div className="aspect-1800/894 bg-black">
+        {/* Contain rather than crop, so the film is never cut off while it plays */}
+        <video
+          src={asset(media.src)}
+          poster={poster ? asset(poster) : undefined}
+          controls
+          autoPlay
+          playsInline
+          className="size-full object-contain"
+        />
+      </div>
+    );
+  }
+
+  const image = poster ? (
     <Image
       src={asset(poster)}
       alt={media.alt}
@@ -36,9 +57,12 @@ const WorkBanner = ({ media }) => {
       style={media.position ? { objectPosition: media.position } : undefined}
       className="aspect-1800/894 w-full object-cover"
     />
+  ) : (
+    <div className="aspect-1800/894 w-full" />
   );
 
-  if (!isVideo) return <div className="overflow-hidden bg-placeholder">{image}</div>;
+  if (!isVideo)
+    return <div className="overflow-hidden bg-placeholder">{image}</div>;
 
   return (
     <button

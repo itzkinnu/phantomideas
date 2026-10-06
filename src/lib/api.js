@@ -1,7 +1,5 @@
 import { cache } from "react";
-
-// WordPress REST base. Override per environment with NEXT_PUBLIC_API_URL.
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://staging.phantomideas.com/wordpress-phantom/wp-json/phantom/v1";
+import { API_URL } from "@/lib/apiUrl";
 
 // Home payload, fetched once per build/render. Returns null on failure so pages can fall back to static content.
 export const getHome = cache(async () => {
@@ -11,6 +9,54 @@ export const getHome = cache(async () => {
     return await res.json();
   } catch (error) {
     console.error("[api] home request failed:", error);
+    return null;
+  }
+});
+
+const getJson = async (path) => {
+  const res = await fetch(`${API_URL}${path}`);
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  return res.json();
+};
+
+// First page of the work list (+ pagination info), used to prerender /work
+export const getWorksPage = cache(() => getJson("/work/"));
+
+// Every work post (follows the API's pagination). Throws on failure so a build never ships an empty Work section.
+export const getWorks = cache(async () => {
+  const first = await getWorksPage();
+  const pages = first.pagination?.total_pages ?? 1;
+  const rest = await Promise.all(
+    Array.from({ length: pages - 1 }, (_, i) =>
+      getJson(`/work/?page=${i + 2}`),
+    ),
+  );
+  return [first, ...rest].flatMap((page) => page.posts);
+});
+
+// One work post by slug: content, more_information, video, gallery, seo
+export const getWork = cache((slug) =>
+  getJson(`/work/${encodeURIComponent(slug)}`),
+);
+
+export const workHref = (work) => `/work/${work.slug}`;
+
+// Header + footer content (logo, menu, contact details, social links). Null on failure -> components use static defaults.
+export const getSite = cache(async () => {
+  try {
+    return await getJson("/site");
+  } catch (error) {
+    console.error("[api] site request failed:", error);
+    return null;
+  }
+});
+
+// Slides for a page's top slider, e.g. getSlider("work"). Null on failure -> caller shows a placeholder.
+export const getSlider = cache(async (page) => {
+  try {
+    return await getJson(`/sliders/${encodeURIComponent(page)}`);
+  } catch (error) {
+    console.error(`[api] ${page} slider request failed:`, error);
     return null;
   }
 });

@@ -1,22 +1,53 @@
 import { CONTACT } from "@/data/contact";
+import { getSite } from "@/lib/api";
 
-const ContactDetails = ({ className = "" }) => (
-  <address className={`text-base not-italic lg:text-[min(1.25vw,24px)] ${className}`}>
-    <p className="font-bold">Address</p>
-    <p>
-      {CONTACT.company} {CONTACT.address}
-    </p>
+// Address, phone and email from the WordPress footer settings (static defaults if the API is down)
+const ContactDetails = async ({ className = "" }) => {
+  const footer = (await getSite())?.footer;
+  const address = footer?.address || `${CONTACT.company} ${CONTACT.address}`;
+  const phone = footer
+    ? { label: footer.phone, href: footer.phone_link }
+    : CONTACT.phone;
+  const email = footer
+    ? { label: footer.email, href: `mailto:${footer.email}` }
+    : CONTACT.email;
 
-    <p className="mt-[1.2em] font-bold">Tel</p>
-    <a href={CONTACT.phone.href} className="transition-opacity duration-300 hover:opacity-60">
-      {CONTACT.phone.label}
-    </a>
+  return (
+    <address
+      className={`text-base not-italic lg:text-[min(1.25vw,24px)] ${className}`}
+    >
+      {address && (
+        <>
+          <p className="font-bold">Address</p>
+          <p>{address}</p>
+        </>
+      )}
 
-    <p className="mt-[1.2em] font-bold">Enquiries</p>
-    <a href={CONTACT.email.href} className="underline transition-opacity duration-300 hover:opacity-60">
-      {CONTACT.email.label}
-    </a>
-  </address>
-);
+      {phone.label && (
+        <>
+          <p className="mt-[1.2em] font-bold">Tel</p>
+          <a
+            href={phone.href}
+            className="transition-opacity duration-300 hover:opacity-60"
+          >
+            {phone.label}
+          </a>
+        </>
+      )}
+
+      {email.label && (
+        <>
+          <p className="mt-[1.2em] font-bold">Enquiries</p>
+          <a
+            href={email.href}
+            className="underline transition-opacity duration-300 hover:opacity-60"
+          >
+            {email.label}
+          </a>
+        </>
+      )}
+    </address>
+  );
+};
 
 export default ContactDetails;

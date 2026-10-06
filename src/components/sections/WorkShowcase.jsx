@@ -44,15 +44,19 @@ const WorkShowcase = ({
           tabIndex={detailHref ? -1 : undefined}
           aria-hidden={detailHref ? true : undefined}
         >
-          <Image
-            src={asset(image)}
-            alt={imageAlt}
-            width={imageWidth}
-            height={imageHeight}
-            sizes="(min-width: 1920px) 1800px, 94vw"
-            style={{ objectPosition: imagePosition }}
-            className="aspect-1800/894 w-full object-cover transition-transform duration-1200 ease-reveal hover:scale-[1.03]"
-          />
+          {image ? (
+            <Image
+              src={asset(image)}
+              alt={imageAlt}
+              width={imageWidth}
+              height={imageHeight}
+              sizes="(min-width: 1920px) 1800px, 94vw"
+              style={{ objectPosition: imagePosition }}
+              className="aspect-1800/894 w-full object-cover transition-transform duration-1200 ease-reveal hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="aspect-1800/894 w-full" />
+          )}
         </Wrap>
       </FadeIn>
 

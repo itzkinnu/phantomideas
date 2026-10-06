@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { asset } from "@/lib/asset";
 
 // "More information ⌄" toggle revealing the project facts, animated by grid-row height
-const MoreInformation = ({ details }) => {
+const MoreInformation = ({ details = {}, html }) => {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -43,6 +43,12 @@ const MoreInformation = ({ details }) => {
               </div>
             ))}
           </dl>
+          {html && (
+            <div
+              className="space-y-[1em] pt-4"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          )}
         </div>
       </div>
     </div>
