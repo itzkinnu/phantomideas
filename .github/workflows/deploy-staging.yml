@@ -26,15 +26,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - uses: actions/cache@v4
-        id: deps
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-
-      - if: steps.deps.outputs.cache-hit != 'true'
-        run: npm ci
-
+      - run: npm ci
 
       # Fetches the latest WordPress content while building
       - run: npm run build
