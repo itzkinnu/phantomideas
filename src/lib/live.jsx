@@ -7,44 +7,33 @@ import { API_URL } from "@/lib/apiUrl";
  * Live WordPress content on top of the static build.
  *
  * The page is prerendered with the data fetched at build time (so the first paint is complete and
- * search engines see real content), then the browser asks the API again and swaps in anything
- * newer: an edit made in WordPress shows up on the next page load, without a rebuild. The data is
- * also refreshed whenever the tab becomes visible again. If a request fails, the build-time data stays.
+ * search engines see real content), then the browser asks the API again on load and swaps in
+ * anything newer: an edit made in WordPress shows up on the next page load, without a rebuild.
+ * If a request fails, the build-time data stays.
+ *
+ * The browser's normal HTTP cache is used on purpose: WordPress sends a short Cache-Control
+ * (phantom-api-cache plugin), so repeat visits within that window cost WordPress nothing.
  */
 export const useLive = (path, initial) => {
   const [data, setData] = useState(initial);
 
   useEffect(() => {
-    let controller;
+    const controller = new AbortController();
 
-    const refresh = () => {
-      controller?.abort();
-      controller = new AbortController();
-      fetch(`${API_URL}${path}`, {
-        signal: controller.signal,
-        cache: "no-store",
+    fetch(`${API_URL}${path}`, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
       })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        // Keep the same object when nothing changed, so nothing re-renders
-        .then((next) =>
-          setData((prev) =>
-            JSON.stringify(prev) === JSON.stringify(next) ? prev : next,
-          ),
-        )
-        .catch(() => {});
-    };
+      // Keep the same object when nothing changed, so nothing re-renders
+      .then((next) =>
+        setData((prev) =>
+          JSON.stringify(prev) === JSON.stringify(next) ? prev : next,
+        ),
+      )
+      .catch(() => {});
 
-    const onVisible = () => document.visibilityState === "visible" && refresh();
-
-    refresh();
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      controller?.abort();
-      document.removeEventListener("visibilitychange", onVisible);
-    };
+    return () => controller.abort();
   }, [path]);
 
   return data;
