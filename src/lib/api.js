@@ -39,7 +39,7 @@ export const getWork = cache((slug) =>
   getJson(`/work/${encodeURIComponent(slug)}`),
 );
 
-export const workHref = (work) => `/work/${work.slug}`;
+export { workHref } from "@/lib/apiUrl";
 
 // Header + footer content (logo, menu, contact details, social links). Null on failure -> components use static defaults.
 export const getSite = cache(async () => {

@@ -16,7 +16,8 @@ const SectionLabel = ({ href, children }) => {
     </>
   );
 
-  const className = "flex w-fit items-center gap-2.5 text-base md:text-xl xl:text-2xl";
+  const className =
+    "flex w-fit items-center gap-2.5 text-base md:text-xl xl:text-2xl";
 
   return href ? (
     <Link href={href} className={`group ${className}`}>

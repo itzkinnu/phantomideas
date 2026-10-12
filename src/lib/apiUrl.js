@@ -5,3 +5,5 @@ export const API_URL =
 
 // WordPress returns resized copies ("name-1024x576.png"); dropping the size suffix gives the original upload.
 export const fullSize = (url) => (url ? url.replace(/-\d+x\d+(\.[a-z0-9]+)$/i, "$1") : url);
+
+export const workHref = (work) => `/work/${work.slug}`;

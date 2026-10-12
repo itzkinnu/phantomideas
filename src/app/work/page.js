@@ -4,7 +4,7 @@ import WorkBrowser, {
   WorkBrowserView,
 } from "@/components/sections/WorkBrowser";
 import Container from "@/components/ui/Container";
-import { getWorks, getWorksPage } from "@/lib/api";
+import { getSlider, getWorks, getWorksPage } from "@/lib/api";
 
 export const metadata = {
   title: "Work — Phantom",
@@ -12,7 +12,11 @@ export const metadata = {
 };
 
 export default async function WorkPage() {
-  const [initial, works] = await Promise.all([getWorksPage(), getWorks()]);
+  const [initial, works, slider] = await Promise.all([
+    getWorksPage(),
+    getWorks(),
+    getSlider("work"),
+  ]);
 
   // Filter options (name + slug) from every post's terms
   const termsOf = (key) =>
@@ -30,7 +34,7 @@ export default async function WorkPage() {
 
   return (
     <Container as="main" className="flex-1">
-      <Showreel />
+      <Showreel initial={slider} />
       {/* The prerendered HTML shows the full list; the URL filters apply once the page hydrates */}
       <Suspense fallback={<WorkBrowserView terms={terms} data={initial} />}>
         <WorkBrowser terms={terms} initial={initial} />

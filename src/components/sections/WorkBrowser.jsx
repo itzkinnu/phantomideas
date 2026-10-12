@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import WorkShowcase from "@/components/sections/WorkShowcase";
 import Dropdown from "@/components/ui/Dropdown";
 import { API_URL, fullSize } from "@/lib/apiUrl";
+import { useLive } from "@/lib/live";
 import { asset } from "@/lib/asset";
 
 const noop = () => {};
@@ -205,6 +206,8 @@ export const WorkBrowserView = ({
 // The prerendered page 1 is used as is; any filter or other page is fetched from the WordPress API,
 // which does the filtering and pagination.
 const WorkBrowser = ({ terms, initial }) => {
+  // Page 1 without filters is built in, then refreshed from the API so new/edited posts show right away
+  const firstPage = useLive("/work/", initial);
   const params = useSearchParams();
   const findTerm = (list, name) => list.find((t) => t.name === name);
 
@@ -276,7 +279,7 @@ const WorkBrowser = ({ terms, initial }) => {
       industry={industry}
       category={category}
       onChange={handleChange}
-      data={isInitial ? initial : result.data}
+      data={isInitial ? firstPage : result.data}
       loading={loading}
       error={!isInitial && result.key === key && result.error}
     />

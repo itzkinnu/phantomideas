@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { createWarp, resetWarp, updateWarp, warpPath } from "@/lib/warp";
 
 // Desktop pointer only, and never for reduced-motion users
-const ENABLE_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const ENABLE_QUERY =
+  "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 // Influence radius: 10% of the viewport width, as on ambercomm.ae
 const BOUNDARY_RATIO = 0.1;
@@ -51,7 +52,12 @@ const WarpGrid = ({ as: Tag = "div", className = "", children }) => {
 
       for (const item of items) {
         const rect = item.el.getBoundingClientRect();
-        const active = updateWarp(item.warp, pointer.x - rect.left, pointer.y - rect.top, boundary);
+        const active = updateWarp(
+          item.warp,
+          pointer.x - rect.left,
+          pointer.y - rect.top,
+          boundary,
+        );
         const path = active ? `path("${warpPath(item.warp)}")` : "";
         if (path !== item.path) {
           item.el.style.clipPath = path;

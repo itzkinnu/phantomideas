@@ -1,5 +1,7 @@
+"use client";
+
 import HeroSlider from "@/components/layout/HeroSlider";
-import { getHome } from "@/lib/api";
+import { useHome } from "@/lib/live";
 
 // Used when the WordPress API is unreachable
 const FALLBACK_SLIDES = [
@@ -13,8 +15,8 @@ const FALLBACK_SLIDES = [
   },
 ];
 
-const Hero = async () => {
-  const home = await getHome();
+const Hero = () => {
+  const home = useHome();
   const slides = home?.hero?.slides?.length
     ? home.hero.slides
     : FALLBACK_SLIDES;

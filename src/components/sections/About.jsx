@@ -1,6 +1,8 @@
+"use client";
+
 import FadeIn from "@/components/ui/FadeIn";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { getHome } from "@/lib/api";
+import { useHome } from "@/lib/live";
 
 // Used when the WordPress API is unreachable
 const FALLBACK_PARAGRAPHS = [
@@ -12,8 +14,8 @@ const FALLBACK_PARAGRAPHS = [
 const RICH_TEXT =
   "space-y-[1.2em] [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-opacity [&_a]:hover:opacity-60";
 
-const About = async ({ labelHref }) => {
-  const about = (await getHome())?.about;
+const About = ({ labelHref }) => {
+  const about = useHome()?.about;
   const label = about?.label || "About us";
   const title = about?.title || "What is Phantom?";
   const columns = about

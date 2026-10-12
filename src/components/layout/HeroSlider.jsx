@@ -66,8 +66,10 @@ const HeroSlider = ({
   swatLogo = true,
   className = "lg:mb-[min(3.18vw,61px)]",
 }) => {
-  const [index, setIndex] = useState(0);
+  const [position, setPosition] = useState(0);
   const count = slides.length;
+  // Slides can change while the page is open (live content), so never point past the last one
+  const index = count ? position % count : 0;
 
   useEffect(() => {
     if (
@@ -75,7 +77,10 @@ const HeroSlider = ({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), INTERVAL);
+    const timer = setInterval(
+      () => setPosition((i) => (i + 1) % count),
+      INTERVAL,
+    );
     return () => clearInterval(timer);
   }, [count, index]);
 
@@ -161,7 +166,7 @@ const HeroSlider = ({
                 type="button"
                 aria-label={`Show slide ${i + 1}`}
                 aria-current={i === index}
-                onClick={() => setIndex(i)}
+                onClick={() => setPosition(i)}
                 className={`h-1 w-10 rounded-full transition-colors ${i === index ? "bg-white" : "bg-white/40 hover:bg-white/70"}`}
               />
             ))}

@@ -7,7 +7,13 @@ import { useEffect, useRef } from "react";
  * Uses one IntersectionObserver per element and toggles a CSS class,
  * so no React re-render happens during scroll.
  */
-const FadeIn = ({ as: Tag = "div", delay = 0, className = "", children, ...rest }) => {
+const FadeIn = ({
+  as: Tag = "div",
+  delay = 0,
+  className = "",
+  children,
+  ...rest
+}) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -21,7 +27,7 @@ const FadeIn = ({ as: Tag = "div", delay = 0, className = "", children, ...rest 
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(node);

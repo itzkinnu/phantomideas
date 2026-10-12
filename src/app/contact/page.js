@@ -19,10 +19,17 @@ export default function ContactPage() {
         </FadeIn>
 
         <div className="pt-16 lg:px-[5.83%] lg:pt-[min(8.9vw,173px)]">
-          <FadeIn as="h1" className="text-4xl font-bold sm:text-5xl lg:text-[min(4.43vw,85px)]">
+          <FadeIn
+            as="h1"
+            className="text-4xl font-bold sm:text-5xl lg:text-[min(4.43vw,85px)]"
+          >
             Stuck? Let&apos;s talk.
           </FadeIn>
-          <FadeIn as="p" delay={100} className="mt-4 text-base lg:mt-[min(1vw,19px)] lg:text-[min(1.25vw,24px)]">
+          <FadeIn
+            as="p"
+            delay={100}
+            className="mt-4 text-base lg:mt-[min(1vw,19px)] lg:text-[min(1.25vw,24px)]"
+          >
             We&apos;ll have ideas on your desk in 48 hours.
           </FadeIn>
 
@@ -30,7 +37,9 @@ export default function ContactPage() {
             <FadeIn delay={150} className="space-y-10">
               <ContactDetails />
               <div>
-                <p className="mb-4 text-base font-bold lg:text-[min(1.25vw,24px)]">Follow</p>
+                <p className="mb-4 text-base font-bold lg:text-[min(1.25vw,24px)]">
+                  Follow
+                </p>
                 <SocialLinks />
               </div>
             </FadeIn>

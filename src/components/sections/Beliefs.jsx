@@ -1,8 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
 import MediaCard from "@/components/ui/MediaCard";
 import WarpGrid from "@/components/ui/WarpGrid";
-import { getHome } from "@/lib/api";
+import { useHome } from "@/lib/live";
 
 // Used when the WordPress API is unreachable (placeholder imagery, dummy clips in public/videos).
 const FALLBACK_CARDS = [
@@ -49,8 +51,8 @@ const toCard = ({ image, title, description, link, video }) => ({
   link: link?.text && link?.url ? link : null,
 });
 
-const Beliefs = async () => {
-  const beliefs = (await getHome())?.beliefs;
+const Beliefs = () => {
+  const beliefs = useHome()?.beliefs;
   const items = beliefs?.items;
   const cards = items?.length ? items.map(toCard) : FALLBACK_CARDS;
   const heading = beliefs?.heading || "What do we believe?";

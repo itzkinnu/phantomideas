@@ -35,7 +35,10 @@ const Dropdown = ({ label, options, value, onChange }) => {
   };
 
   return (
-    <div ref={ref} className="relative min-w-0 flex-1 sm:w-[248px] sm:flex-none">
+    <div
+      ref={ref}
+      className="relative min-w-0 flex-1 sm:w-[248px] sm:flex-none"
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -43,7 +46,9 @@ const Dropdown = ({ label, options, value, onChange }) => {
         onClick={() => setOpen((o) => !o)}
         className="flex h-12 w-full items-center justify-between gap-3 border border-[#080000] bg-white pr-4 pl-4 text-left text-lg sm:h-[54px] sm:pr-[19px] sm:pl-[38px] sm:text-2xl"
       >
-        <span className={`truncate ${value ? "font-bold" : ""}`}>{value || label}</span>
+        <span className={`truncate ${value ? "font-bold" : ""}`}>
+          {value || label}
+        </span>
         <Image
           src={asset("/images/chevron-down.svg")}
           alt=""
@@ -57,7 +62,9 @@ const Dropdown = ({ label, options, value, onChange }) => {
         id={listId}
         aria-label={label}
         className={`absolute top-full left-0 z-30 w-full origin-top border border-t-0 border-[#080000] bg-white pb-2 transition-[opacity,transform,visibility] duration-300 ease-reveal ${
-          open ? "visible scale-y-100 opacity-100" : "invisible scale-y-95 opacity-0"
+          open
+            ? "visible scale-y-100 opacity-100"
+            : "invisible scale-y-95 opacity-0"
         }`}
       >
         {options.map((option) => (

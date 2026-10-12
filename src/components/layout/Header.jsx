@@ -1,11 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import NavLinks from "@/components/layout/NavLinks";
-import { getSite } from "@/lib/api";
+import { useSite } from "@/lib/live";
 import { asset } from "@/lib/asset";
 
-const Header = async () => {
-  const header = (await getSite())?.header;
+const Header = () => {
+  const header = useSite()?.header;
   const logo = header?.logo?.url
     ? header.logo
     : { url: asset("/images/logo.svg"), alt: "" };

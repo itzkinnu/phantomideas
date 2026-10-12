@@ -1,9 +1,11 @@
+"use client";
+
 import { CONTACT } from "@/data/contact";
-import { getSite } from "@/lib/api";
+import { useSite } from "@/lib/live";
 
 // Address, phone and email from the WordPress footer settings (static defaults if the API is down)
-const ContactDetails = async ({ className = "" }) => {
-  const footer = (await getSite())?.footer;
+const ContactDetails = ({ className = "" }) => {
+  const footer = useSite()?.footer;
   const address = footer?.address || `${CONTACT.company} ${CONTACT.address}`;
   const phone = footer
     ? { label: footer.phone, href: footer.phone_link }

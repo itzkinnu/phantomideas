@@ -10,15 +10,22 @@ import { asset } from "@/lib/asset";
 // visitor's email app with the message pre-filled.
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
-const INTERESTS = ["SWAT — ideas in 48 hours", "Fashion", "Design", "Something else"];
+const INTERESTS = [
+  "SWAT — ideas in 48 hours",
+  "Fashion",
+  "Design",
+  "Something else",
+];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const validate = ({ name, email, message }) => {
   const errors = {};
   if (!name.trim()) errors.name = "Tell us who you are.";
-  if (!EMAIL_PATTERN.test(email.trim())) errors.email = "We need a valid email to reply.";
-  if (message.trim().length < 10) errors.message = "Give us a little more to go on (10+ characters).";
+  if (!EMAIL_PATTERN.test(email.trim()))
+    errors.email = "We need a valid email to reply.";
+  if (message.trim().length < 10)
+    errors.message = "Give us a little more to go on (10+ characters).";
   return errors;
 };
 
@@ -29,7 +36,9 @@ const Field = ({ id, label, error, optional, children }) => (
   <div>
     <label htmlFor={id} className="text-sm font-bold lg:text-base">
       {label}
-      {optional && <span className="font-normal text-black/50"> (optional)</span>}
+      {optional && (
+        <span className="font-normal text-black/50"> (optional)</span>
+      )}
     </label>
     {children}
     {error && (
@@ -41,7 +50,13 @@ const Field = ({ id, label, error, optional, children }) => (
 );
 
 const ContactForm = () => {
-  const [values, setValues] = useState({ name: "", email: "", company: "", phone: "", message: "" });
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    message: "",
+  });
   const [interests, setInterests] = useState([]);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto | error
@@ -53,7 +68,9 @@ const ContactForm = () => {
   };
 
   const toggleInterest = (item) =>
-    setInterests((list) => (list.includes(item) ? list.filter((i) => i !== item) : [...list, item]));
+    setInterests((list) =>
+      list.includes(item) ? list.filter((i) => i !== item) : [...list, item],
+    );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -84,7 +101,10 @@ const ContactForm = () => {
         .filter((line) => line !== false && line !== "")
         .join("\n");
       const subject = encodeURIComponent(`New enquiry from ${payload.name}`);
-      window.open(`${CONTACT.email.href}?subject=${subject}&body=${encodeURIComponent(body)}`, "_self");
+      window.open(
+        `${CONTACT.email.href}?subject=${subject}&body=${encodeURIComponent(body)}`,
+        "_self",
+      );
       setStatus("mailto");
       return;
     }
@@ -93,7 +113,10 @@ const ContactForm = () => {
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
@@ -106,7 +129,9 @@ const ContactForm = () => {
   if (status === "sent" || status === "mailto") {
     return (
       <div role="status" className="border-t border-black pt-8">
-        <p className="text-3xl font-bold lg:text-[min(2.5vw,48px)]">Message received.</p>
+        <p className="text-3xl font-bold lg:text-[min(2.5vw,48px)]">
+          Message received.
+        </p>
         <p className="mt-4 text-base lg:text-[min(1.25vw,24px)]">
           {status === "sent"
             ? "The hunt begins. We'll be in touch shortly."
@@ -124,7 +149,11 @@ const ContactForm = () => {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="space-y-8 lg:space-y-10">
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="space-y-8 lg:space-y-10"
+    >
       <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
         <Field id="name" label="Name" error={errors.name}>
           <input
@@ -179,7 +208,9 @@ const ContactForm = () => {
       </div>
 
       <fieldset>
-        <legend className="text-sm font-bold lg:text-base">What are you after?</legend>
+        <legend className="text-sm font-bold lg:text-base">
+          What are you after?
+        </legend>
         <div className="mt-4 flex flex-wrap gap-3">
           {INTERESTS.map((item) => {
             const selected = interests.includes(item);
@@ -200,7 +231,11 @@ const ContactForm = () => {
         </div>
       </fieldset>
 
-      <Field id="message" label="Tell us what you're stuck on" error={errors.message}>
+      <Field
+        id="message"
+        label="Tell us what you're stuck on"
+        error={errors.message}
+      >
         <textarea
           id="message"
           name="message"
@@ -215,7 +250,14 @@ const ContactForm = () => {
       </Field>
 
       {/* Honeypot, hidden from people and assistive tech */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
       <div className="flex flex-wrap items-center gap-6">
         <button

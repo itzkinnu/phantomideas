@@ -1,13 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import ContactDetails from "@/components/ui/ContactDetails";
 import FadeIn from "@/components/ui/FadeIn";
 import SocialLinks from "@/components/ui/SocialLinks";
-import { getSite } from "@/lib/api";
+import { useSite } from "@/lib/live";
 import { asset } from "@/lib/asset";
 
-const Footer = async () => {
-  const footer = (await getSite())?.footer;
+const Footer = () => {
+  const footer = useSite()?.footer;
   const logo = footer?.logo?.url
     ? footer.logo
     : { url: asset("/images/logo-footer.svg"), alt: "" };

@@ -1,10 +1,12 @@
+"use client";
+
 import HeroSlider from "@/components/layout/HeroSlider";
 import FadeIn from "@/components/ui/FadeIn";
-import { getSlider } from "@/lib/api";
+import { useLive } from "@/lib/live";
 
 // Work page banner: the slides come from WordPress (sliders/work), same footprint as the home hero.
-const Showreel = async () => {
-  const slides = (await getSlider("work"))?.slides;
+const Showreel = ({ initial }) => {
+  const slides = useLive("/sliders/work", initial)?.slides;
 
   if (!slides?.length) {
     return (

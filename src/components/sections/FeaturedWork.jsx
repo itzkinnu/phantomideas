@@ -1,10 +1,12 @@
+"use client";
+
 import WorkShowcase from "@/components/sections/WorkShowcase";
-import { getHome, workHref } from "@/lib/api";
-import { fullSize } from "@/lib/apiUrl";
+import { fullSize, workHref } from "@/lib/apiUrl";
+import { useHome } from "@/lib/live";
 
 // One labelled block per WordPress category/industry; the label links to the Work page filtered by it
-const FeaturedWork = async () => {
-  const home = await getHome();
+const FeaturedWork = () => {
+  const home = useHome();
   const categories = home?.featured_work?.categories ?? [];
 
   return categories.map((category) => {

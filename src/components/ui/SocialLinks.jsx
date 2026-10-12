@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { SOCIAL_LINKS } from "@/data/contact";
-import { getSite } from "@/lib/api";
+import { useSite } from "@/lib/live";
 import { asset } from "@/lib/asset";
 
 // Icons shipped with the site, keyed by the API's `platform` value
@@ -12,8 +14,8 @@ const PLATFORM_ICONS = {
 
 // Social profiles from the WordPress footer settings. The API item shape isn't final, so
 // the icon is the platform's bundled one (or an `icon` URL if the API adds one); an empty list hides the block. Static defaults if the API is down.
-const SocialLinks = async ({ className = "" }) => {
-  const footer = (await getSite())?.footer;
+const SocialLinks = ({ className = "" }) => {
+  const footer = useSite()?.footer;
   const links = footer
     ? (footer.social ?? []).map((item) => ({
         label: item.label || item.name || item.title || item.platform || "",
