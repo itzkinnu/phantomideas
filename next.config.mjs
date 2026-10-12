@@ -5,6 +5,8 @@ const basePath = "";
 const nextConfig = {
   reactCompiler: true,
   output: "export",
+  // Emit work/index.html instead of work.html, so Apache/LiteSpeed doesn't 403 on the work/ folder
+  trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: {

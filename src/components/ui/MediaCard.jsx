@@ -1,12 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
-
-// A source that failed to load is never asked to play again, so the poster stays up
-const isBroken = (video) =>
-  !!video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE;
 
 /**
  * Card media that takes part in the WarpGrid edge warp. With a `video`, hovering
@@ -28,29 +24,43 @@ const MediaCard = ({
   const [playing, setPlaying] = useState(false);
   const [embedded, setEmbedded] = useState(false);
 
+  // Chrome, Firefox and Safari all need the element itself muted (not just the attribute)
+  // before they allow script-started playback without a click.
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = true;
+  }, []);
+
   const handleEnter = () => {
     const el = videoRef.current;
     hovering.current = true;
-    if (
-      !el ||
-      isBroken(el) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
 
-    el.currentTime = 0;
-    el.play()
-      .then(() => hovering.current && setPlaying(true))
-      .catch(() => setPlaying(false));
+    el.muted = true;
+    // Firefox/Safari can drop an idle, already-played source; ask for it again before playing
+    if (el.error || el.networkState === HTMLMediaElement.NETWORK_EMPTY)
+      el.load();
+    if (el.currentTime > 0) el.currentTime = 0;
+
+    const attempt = el.play();
+    if (attempt) {
+      attempt.catch((err) => {
+        // AbortError: the pointer left before playback began - nothing to recover
+        if (err.name === "AbortError" || !hovering.current) return;
+        el.load();
+        el.play().catch(() => setPlaying(false));
+      });
+    }
   };
 
   const handleLeave = () => {
     const el = videoRef.current;
     hovering.current = false;
     setPlaying(false);
-    if (!el) return;
-    el.pause();
-    el.currentTime = 0;
+    if (el) el.pause();
   };
 
   return (
@@ -70,6 +80,8 @@ const MediaCard = ({
           preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
+          onPlaying={() => hovering.current && setPlaying(true)}
+          onPause={() => setPlaying(false)}
           onError={() => setPlaying(false)}
           className="absolute inset-0 size-full object-cover"
         />
