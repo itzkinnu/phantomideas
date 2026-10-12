@@ -26,7 +26,17 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+            # Reuse node_modules when package-lock.json is unchanged (saves the install on most runs).
+      # Deliberately NOT caching .next: its fetch cache could serve stale WordPress content.
+      - uses: actions/cache@v4
+        id: deps
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - if: steps.deps.outputs.cache-hit != 'true'
+        run: npm ci
+
 
       # Fetches the latest WordPress content while building
       - run: npm run build
