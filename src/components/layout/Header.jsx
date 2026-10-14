@@ -13,7 +13,7 @@ const Header = () => {
     : { url: asset("/images/logo.svg"), alt: "" };
 
   return (
-    <header className="flex items-end justify-between gap-4 py-4 md:py-5 xl:py-[23px]">
+    <header className="flex items-center justify-between gap-4 py-4 transition-[padding] duration-300 motion-reduce:transition-none md:py-5 xl:py-[23px] group-data-[stuck=true]:py-3 md:group-data-[stuck=true]:py-3 xl:group-data-[stuck=true]:py-3">
       <Link href="/" aria-label="Phantom — home">
         <Image
           src={logo.url}
@@ -21,7 +21,7 @@ const Header = () => {
           width={206}
           height={40}
           preload
-          className="h-auto w-28 md:w-40 xl:w-[206px]"
+          className="block h-auto w-28 md:w-40 xl:w-[206px]"
         />
       </Link>
 

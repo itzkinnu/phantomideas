@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
+import StickyHeader from "@/components/layout/StickyHeader";
 import Footer from "@/components/layout/Footer";
 import Container from "@/components/ui/Container";
 import { SiteProvider } from "@/lib/live";
@@ -25,11 +26,11 @@ export default async function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         {/* Header, footer and contact details re-read /site in the browser, so edits show without a rebuild */}
         <SiteProvider initial={site}>
-          <div className="sticky top-0 z-50 bg-white">
+          <StickyHeader>
             <Container>
               <Header />
             </Container>
-          </div>
+          </StickyHeader>
           {children}
           <Footer />
         </SiteProvider>
