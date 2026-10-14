@@ -25,9 +25,11 @@ export default async function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         {/* Header, footer and contact details re-read /site in the browser, so edits show without a rebuild */}
         <SiteProvider initial={site}>
-          <Container>
-            <Header />
-          </Container>
+          <div className="sticky top-0 z-50 bg-white">
+            <Container>
+              <Header />
+            </Container>
+          </div>
           {children}
           <Footer />
         </SiteProvider>

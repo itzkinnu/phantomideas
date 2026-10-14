@@ -13,7 +13,7 @@ const Header = () => {
     : { url: asset("/images/logo.svg"), alt: "" };
 
   return (
-    <header className="flex items-end justify-between gap-4 pt-6 pb-4 md:pt-10 xl:pt-[65px] xl:pb-[23px]">
+    <header className="flex items-end justify-between gap-4 py-4 md:py-5 xl:py-[23px]">
       <Link href="/" aria-label="Phantom — home">
         <Image
           src={logo.url}
