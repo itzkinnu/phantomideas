@@ -41,6 +41,7 @@ export const useLive = (path, initial) => {
 
 const HomeContext = createContext(null);
 const SiteContext = createContext(null);
+const ContactContext = createContext(null);
 
 // /home payload for the home page sections (hero, featured work, about, beliefs)
 export const HomeProvider = ({ initial, children }) => (
@@ -57,3 +58,11 @@ export const SiteProvider = ({ initial, children }) => (
   </SiteContext.Provider>
 );
 export const useSite = () => useContext(SiteContext);
+
+// /contact payload (department emails, map) for the contact page
+export const ContactProvider = ({ initial, children }) => (
+  <ContactContext.Provider value={useLive("/contact", initial)}>
+    {children}
+  </ContactContext.Provider>
+);
+export const useContact = () => useContext(ContactContext);

@@ -60,3 +60,23 @@ export const getSlider = cache(async (page) => {
     return null;
   }
 });
+
+// About page payload (hero media, who we are, how we work, what makes us different). Null on failure -> page shows an empty banner and no copy.
+export const getAbout = cache(async () => {
+  try {
+    return await getJson("/about");
+  } catch (error) {
+    console.error("[api] about request failed:", error);
+    return null;
+  }
+});
+
+// Contact page payload (department emails, map embed/link/image). Null on failure -> page uses built-in defaults.
+export const getContact = cache(async () => {
+  try {
+    return await getJson("/contact");
+  } catch (error) {
+    console.error("[api] contact request failed:", error);
+    return null;
+  }
+});

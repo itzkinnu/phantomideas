@@ -1,8 +1,6 @@
-import About from "@/components/sections/About";
-import Beliefs from "@/components/sections/Beliefs";
+import AboutContent from "@/components/sections/AboutContent";
 import Container from "@/components/ui/Container";
-import { getHome } from "@/lib/api";
-import { HomeProvider } from "@/lib/live";
+import { getAbout } from "@/lib/api";
 
 export const metadata = {
   title: "About — Phantom",
@@ -10,14 +8,11 @@ export const metadata = {
 };
 
 export default async function AboutPage() {
-  const home = await getHome();
+  const about = await getAbout();
 
   return (
     <Container as="main" className="flex-1">
-      <HomeProvider initial={home}>
-        <About />
-        <Beliefs />
-      </HomeProvider>
+      <AboutContent initial={about} />
     </Container>
   );
 }
