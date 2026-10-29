@@ -10,9 +10,17 @@ const FALLBACK_LINKS = [
   { title: "Contact", url: "/contact" },
 ];
 
+const SWAT_LINK = { title: "SWAT", url: "/swat" };
+
+// The SWAT page isn't in the WordPress menu yet: slot it in after "Work" unless the menu already has it
+const withSwat = (links) =>
+  links.some(({ url }) => url?.replace(/\/$/, "") === SWAT_LINK.url)
+    ? links
+    : [...links.slice(0, 1), SWAT_LINK, ...links.slice(1)];
+
 const NavLinks = ({ links }) => {
   const pathname = usePathname();
-  const items = links?.length ? links : FALLBACK_LINKS;
+  const items = withSwat(links?.length ? links : FALLBACK_LINKS);
 
   return (
     <ul className="flex items-center text-sm md:text-lg xl:text-xl">

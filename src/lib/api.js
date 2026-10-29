@@ -80,3 +80,13 @@ export const getContact = cache(async () => {
     return null;
   }
 });
+
+// SWAT page payload (hero, intro lines, how-it-works steps, call number). Null on failure -> page uses built-in copy.
+export const getSwat = cache(async () => {
+  try {
+    return await getJson("/swat");
+  } catch (error) {
+    console.error("[api] swat request failed:", error);
+    return null;
+  }
+});
