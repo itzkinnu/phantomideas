@@ -128,9 +128,21 @@ const AboutContent = ({ initial }) => {
         )}
 
         {(different?.heading || different?.content) && (
-          <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-x-[6%]">
+          <section className="grid gap-8 lg:grid-cols-[max-content_minmax(0,1fr)] lg:gap-x-[6%]">
+            {/* Two lines on desktop: the last word drops to the second line ("What makes us / different") */}
             <FadeIn as="h2" className={HEADING}>
-              {different.heading}
+              {(() => {
+                const words = (different.heading || "").trim().split(/\s+/);
+                const last = words.pop();
+                return words.length ? (
+                  <>
+                    <span className="lg:whitespace-nowrap">{words.join(" ")}</span>{" "}
+                    <span className="lg:block">{last}</span>
+                  </>
+                ) : (
+                  last
+                );
+              })()}
             </FadeIn>
             <Body html={different.content} spacing="tight" />
           </section>

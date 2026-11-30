@@ -42,11 +42,12 @@ const STEPS = [
   },
 ];
 
-const HERO = { tagline: "Don’t sweat it.", title: "S.W.A.T.", suffix: "it." };
+const HERO = { tagline: "Don’t sweat it.", title: "S.W.A.T.", suffix: "Strategic Wildcard Action Team" };
 const CALL = {
   label: "CALL",
   phone: "98765 56789",
   phone_link: "tel:+919876556789",
+  note: "For all your creative emergencies.",
 };
 
 // The API's list items may be plain strings or objects; accept either
@@ -60,8 +61,6 @@ const toStep = (step) => ({
 const BODY = "text-base leading-[1.46] font-medium lg:text-[min(1.25vw,24px)]";
 const HEADING =
   "text-4xl font-bold sm:text-5xl lg:text-[min(4.43vw,85px)] lg:leading-[1.1]";
-const BANNER_TEXT =
-  "font-bold text-white text-2xl sm:text-4xl lg:text-[min(2.5vw,48px)]";
 
 const SwatContent = ({ initial }) => {
   const swat = useLive("/swat", initial);
@@ -104,8 +103,14 @@ const SwatContent = ({ initial }) => {
 
         <div className="absolute bottom-[8%] left-[5.4%] lg:top-[53%] lg:bottom-auto">
           <FadeIn>
-            <p className={`${BANNER_TEXT} ml-[2%]`}>{hero.tagline}</p>
-            <div className="mt-1 flex items-end gap-2 lg:mt-[min(1.3vw,25px)] lg:gap-[min(1.4vw,26px)]">
+            <Image
+              src={asset("/images/logo.svg")}
+              alt="Phantom"
+              width={160}
+              height={40}
+              className="ml-[2%] h-auto w-20 brightness-0 invert sm:w-28 lg:w-[min(8.9vw,160px)]"
+            />
+            <div className="mt-1 lg:mt-[min(0.8vw,15px)]">
               {isSwatWordmark ? (
                 <Image
                   src={asset("/images/swat-logo.svg")}
@@ -119,10 +124,10 @@ const SwatContent = ({ initial }) => {
                   {hero.title}
                 </span>
               )}
-              <span className={`${BANNER_TEXT} lg:pb-[min(0.4vw,8px)]`}>
-                {hero.suffix}
-              </span>
             </div>
+            <p className="mt-2 whitespace-nowrap ml-[2%] text-lg leading-none font-normal text-white italic sm:text-2xl lg:mt-[min(0.9vw,17px)] lg:text-[min(2.56vw,46px)]">
+              {hero.suffix}
+            </p>
           </FadeIn>
         </div>
       </section>
@@ -169,6 +174,9 @@ const SwatContent = ({ initial }) => {
               {call.phone}
             </span>
           </a>
+          <p className="mt-3 text-xl font-bold lg:mt-[min(1vw,19px)] lg:text-[min(1.67vw,32px)]">
+            {CALL.note}
+          </p>
         </FadeIn>
       </div>
     </>

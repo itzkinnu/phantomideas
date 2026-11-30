@@ -3,7 +3,6 @@
 import Link from "next/link";
 import FadeIn from "@/components/ui/FadeIn";
 import MediaCard from "@/components/ui/MediaCard";
-import WarpGrid from "@/components/ui/WarpGrid";
 import { useHome } from "@/lib/live";
 
 // Used when the WordPress API is unreachable (placeholder imagery, dummy clips in public/videos).
@@ -86,8 +85,7 @@ const Beliefs = () => {
         )}
       </FadeIn>
 
-      <WarpGrid
-        as="ul"
+      <ul
         className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:mt-[min(4.43vw,85px)] lg:grid-cols-3 lg:gap-x-[min(4.43vw,85px)] lg:gap-y-[min(4.53vw,87px)]"
       >
         {cards.map(({ title, description, link, ...card }, i) => (
@@ -123,7 +121,7 @@ const Beliefs = () => {
             )}
           </FadeIn>
         ))}
-      </WarpGrid>
+      </ul>
     </section>
   );
 };
