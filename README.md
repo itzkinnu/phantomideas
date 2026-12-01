@@ -26,8 +26,7 @@ A static, UI-focused informational website built with Next.js. This README is wr
 18. [Commit Naming](#18-commit-naming)
 19. [Before Opening a Pull Request](#19-before-opening-a-pull-request)
 20. [Important Rules / Do Not Do](#20-important-rules--do-not-do)
-21. [Working With AI Coding Agents](#21-working-with-ai-coding-agents)
-22. [Deployment](#22-deployment)
+21. [Deployment](#21-deployment)
 
 ---
 
@@ -133,7 +132,6 @@ phantom/
 ├── eslint.config.mjs         # ESLint config
 ├── postcss.config.mjs        # Loads Tailwind CSS
 ├── jsconfig.json             # Sets up the "@/..." import shortcut
-├── AGENTS.md / CLAUDE.md     # Instructions for AI coding agents
 └── package.json              # Scripts and dependencies
 ```
 
@@ -712,23 +710,7 @@ Keep the description short, lowercase, and in the imperative ("add", not "added"
 
 ---
 
-## 21. Working With AI Coding Agents
-
-This repository includes [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md). These are instructions that AI coding agents (such as Claude Code) read automatically. Among other things, they warn agents that this Next.js version differs from older versions and point them to the bundled docs in `node_modules/next/dist/docs/`.
-
-> `AGENTS.md` is written and re-added by `next dev`. If it shows up as changed after running the dev server, that's expected.
-
-When using an AI agent:
-
-- Make sure it **follows AGENTS.md / CLAUDE.md and this README**.
-- **Review every generated change before committing.** You are responsible for the code, not the AI.
-- AI output must **fit the existing architecture**: the same folders, components, naming, and Tailwind approach. Reject changes that introduce new patterns, TypeScript, new libraries, or server-only features.
-- Watch especially for agents that wrap everything in `"use client"`, add dependencies, or use features that break static export.
-- Run `npm run lint` and `npm run build` on AI-generated changes like any others.
-
----
-
-## 22. Deployment
+## 21. Deployment
 
 The site is deployed as a **static website**:
 
