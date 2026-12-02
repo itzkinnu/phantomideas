@@ -18,7 +18,7 @@ export default async function WorkPage() {
     getSlider("work"),
   ]);
 
-  // Filter options (name + slug) from every post's terms
+  // Category tabs are matched to WordPress categories (name + slug) from every post's terms
   const termsOf = (key) =>
     [
       ...new Map(
@@ -27,10 +27,7 @@ export default async function WorkPage() {
     ]
       .map(({ name, slug }) => ({ name, slug }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  const terms = {
-    industries: termsOf("industries"),
-    categories: termsOf("categories"),
-  };
+  const terms = { categories: termsOf("categories") };
 
   return (
     <Container as="main" className="flex-1">

@@ -4,12 +4,17 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import WorkShowcase from "@/components/sections/WorkShowcase";
-import Dropdown from "@/components/ui/Dropdown";
 import { API_URL, fullSize } from "@/lib/apiUrl";
 import { useLive } from "@/lib/live";
 import { asset } from "@/lib/asset";
 
 const noop = () => {};
+
+// Work page tabs, in display order. Each maps to the WordPress Work Category of the same name.
+const TABS = ["Advertising", "Digital", "Design"];
+const tabSlug = (terms, name) =>
+  terms.categories.find((t) => t.name.toLowerCase() === name.toLowerCase())
+    ?.slug ?? name.toLowerCase();
 
 // Page numbers to show: first, last and a window around the current page, with gaps as null
 const pageList = (current, total) => {
@@ -101,46 +106,43 @@ const Pagination = ({ page, totalPages, onChange }) => {
 export const WorkBrowserView = ({
   terms,
   data,
-  industry = "",
   category = "",
   loading = false,
   error = false,
   onChange = noop,
 }) => {
   const { posts, pagination } = data;
-  const filtered = industry || category;
+  const filtered = !!category;
 
   return (
     <>
-      <div className="relative z-20 mt-4 flex flex-wrap items-center gap-4 sm:gap-[26px] lg:mt-[min(1.2vw,23px)]">
-        <Dropdown
-          label="Industry"
-          options={terms.industries.map((t) => t.name)}
-          value={industry}
-          onChange={(v) => onChange("industry", v)}
-        />
-        <Dropdown
-          label="Category"
-          options={terms.categories.map((t) => t.name)}
-          value={category}
-          onChange={(v) => onChange("category", v)}
-        />
-        {filtered && (
-          <button
-            type="button"
-            onClick={() => onChange("clear")}
-            className="text-base underline transition-opacity duration-300 hover:opacity-60 lg:text-xl"
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
+      <nav
+        aria-label="Work categories"
+        className="relative z-20 mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xl font-medium sm:gap-x-8 lg:mt-[min(1.2vw,23px)] lg:gap-x-[min(2.2vw,42px)] lg:text-[min(1.9vw,36px)]"
+      >
+        {["All", ...TABS].map((name) => {
+          const active = name === "All" ? !category : name === category;
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-current={active ? "true" : undefined}
+              onClick={() => onChange("category", name === "All" ? "" : name)}
+              className={`underline-offset-[0.25em] transition-opacity duration-300 hover:opacity-60 ${
+                active ? "underline" : ""
+              }`}
+            >
+              {name}
+            </button>
+          );
+        })}
+      </nav>
 
       <p role="status" className="sr-only">
         {loading
           ? "Loading projects"
           : filtered
-            ? `Showing ${pagination.total} projects`
+            ? `Showing ${pagination.total} ${category} projects`
             : ""}
       </p>
 
@@ -201,7 +203,7 @@ export const WorkBrowserView = ({
   );
 };
 
-// Filters and page live in the URL (?industry=…&category=…&page=…) so views can be shared.
+// Filters and page live in the URL (?category=…&page=…) so views can be shared.
 // history.replaceState keeps it client-side; Next syncs it with useSearchParams.
 // The prerendered page 1 is used as is; any filter or other page is fetched from the WordPress API,
 // which does the filtering and pagination.
@@ -209,17 +211,16 @@ const WorkBrowser = ({ terms, initial }) => {
   // Page 1 without filters is built in, then refreshed from the API so new/edited posts show right away
   const firstPage = useLive("/work/", initial);
   const params = useSearchParams();
-  const findTerm = (list, name) => list.find((t) => t.name === name);
 
-  const industry =
-    findTerm(terms.industries, params.get("industry"))?.name ?? "";
   const category =
-    findTerm(terms.categories, params.get("category"))?.name ?? "";
+    TABS.find(
+      (t) => t.toLowerCase() === params.get("category")?.toLowerCase(),
+    ) ?? "";
   const page = Math.max(1, parseInt(params.get("page"), 10) || 1);
-  const isInitial = !industry && !category && page === 1;
+  const isInitial = !category && page === 1;
 
   // `key` is the filter/page the stored result belongs to; a mismatch means a request is in flight
-  const key = `${industry}|${category}|${page}`;
+  const key = `${category}|${page}`;
   const [result, setResult] = useState({
     key: "",
     data: initial,
@@ -231,10 +232,7 @@ const WorkBrowser = ({ terms, initial }) => {
     if (isInitial) return;
 
     const query = new URLSearchParams();
-    if (industry)
-      query.set("industry", findTerm(terms.industries, industry).slug);
-    if (category)
-      query.set("category", findTerm(terms.categories, category).slug);
+    if (category) query.set("category", tabSlug(terms, category));
     if (page > 1) query.set("page", page);
 
     const controller = new AbortController();
@@ -250,12 +248,11 @@ const WorkBrowser = ({ terms, initial }) => {
       });
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [industry, category, page]);
+  }, [category, page]);
 
   const handleChange = (key, value) => {
     const next = new URLSearchParams(params.toString());
     if (key === "clear") {
-      next.delete("industry");
       next.delete("category");
       next.delete("page");
     } else {
@@ -276,7 +273,6 @@ const WorkBrowser = ({ terms, initial }) => {
   return (
     <WorkBrowserView
       terms={terms}
-      industry={industry}
       category={category}
       onChange={handleChange}
       data={isInitial ? firstPage : result.data}
