@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import WorkShowcase from "@/components/sections/WorkShowcase";
 import { API_URL, fullSize } from "@/lib/apiUrl";
@@ -102,6 +102,23 @@ const Pagination = ({ page, totalPages, onChange }) => {
   );
 };
 
+// Height of the pinned site header; it shrinks once the page scrolls, so follow it
+const useHeaderHeight = () => {
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const header = document.querySelector("header")?.parentElement;
+    if (!header) return;
+    const update = () => setHeight(header.offsetHeight);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
+  return height;
+};
+
 // Filter bar + list + pagination. Stateless, so it can also render as the prerendered fallback.
 export const WorkBrowserView = ({
   terms,
@@ -113,12 +130,26 @@ export const WorkBrowserView = ({
 }) => {
   const { posts, pagination } = data;
   const filtered = !!category;
+  const headerHeight = useHeaderHeight();
+  const anchor = useRef(null);
+
+  // The tab bar stays pinned under the header; after switching tabs, bring the list back to its top
+  const select = (name) => {
+    onChange("category", name === "All" ? "" : name);
+    const top =
+      (anchor.current?.getBoundingClientRect().top ?? 0) +
+      window.scrollY -
+      headerHeight;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+  };
 
   return (
     <>
+      <div ref={anchor} />
       <nav
         aria-label="Work categories"
-        className="relative z-20 mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xl font-medium sm:gap-x-8 lg:mt-[min(1.2vw,23px)] lg:gap-x-[min(2.2vw,42px)] lg:text-[min(1.9vw,36px)]"
+        style={{ top: headerHeight }}
+        className="sticky z-40 mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xl font-medium sm:gap-x-8 bg-white py-3 lg:mt-[min(1.2vw,23px)] lg:gap-x-[min(2.2vw,42px)] lg:text-[min(1.9vw,36px)]"
       >
         {["All", ...TABS].map((name) => {
           const active = name === "All" ? !category : name === category;
@@ -127,7 +158,7 @@ export const WorkBrowserView = ({
               key={name}
               type="button"
               aria-current={active ? "true" : undefined}
-              onClick={() => onChange("category", name === "All" ? "" : name)}
+              onClick={() => select(name)}
               className={`underline-offset-[0.25em] transition-opacity duration-300 hover:opacity-60 ${
                 active ? "underline" : ""
               }`}
