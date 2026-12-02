@@ -23,6 +23,8 @@ const WorkShowcase = ({
   detailHref,
   className = "pt-14 lg:pt-[min(3.33vw,64px)]",
 }) => {
+  // Without a description the title gets the full width instead of the narrow left column
+  const hasText = lines.length > 0 || tag || tagline;
   const Wrap = detailHref ? Link : "div";
   const wrapProps = detailHref ? { href: detailHref } : {};
 
@@ -62,7 +64,7 @@ const WorkShowcase = ({
 
       <FadeIn
         delay={label ? 200 : 100}
-        className="mt-3 md:grid md:grid-cols-[20.3%_1fr] md:gap-4 lg:mt-[15px]"
+        className={`mt-3 lg:mt-[15px] ${hasText ? "md:grid md:grid-cols-[20.3%_1fr] md:gap-4" : ""}`}
       >
         <h2 className="text-2xl font-bold whitespace-pre-line lg:text-[min(2.08vw,40px)]">
           {detailHref ? (
@@ -76,16 +78,18 @@ const WorkShowcase = ({
             title
           )}
         </h2>
-        <div className="mt-3 text-base font-medium md:mt-1 lg:text-[min(1.25vw,24px)]">
-          {lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-          {(tag || tagline) && (
-            <p className="mt-[1.2em]">
-              <span className="font-extrabold">{tag}</span> {tagline}
-            </p>
-          )}
-        </div>
+        {hasText && (
+          <div className="mt-3 text-base font-medium md:mt-1 lg:text-[min(1.25vw,24px)]">
+            {lines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+            {(tag || tagline) && (
+              <p className="mt-[1.2em]">
+                <span className="font-extrabold">{tag}</span> {tagline}
+              </p>
+            )}
+          </div>
+        )}
       </FadeIn>
     </section>
   );
