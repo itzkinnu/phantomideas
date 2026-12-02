@@ -4,7 +4,7 @@ import WorkShowcase from "@/components/sections/WorkShowcase";
 import { fullSize, workHref } from "@/lib/apiUrl";
 import { useHome } from "@/lib/live";
 
-// One block per featured post, grouped by WordPress category/industry (the id anchors the first of each group)
+// One block per featured post, from the featured list
 const FeaturedWork = () => {
   const home = useHome();
   const categories = home?.featured_work?.categories ?? [];

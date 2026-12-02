@@ -53,7 +53,6 @@ const galleryFor = (work) =>
 export default function WorkDetail({ slug, initial }) {
   const work = useLive(`/work/${encodeURIComponent(slug)}`, initial);
   const details = {
-    Industry: work.industries.map((term) => term.name).join(", "),
     Category: work.categories.map((term) => term.name).join(", "),
   };
   const gallery = galleryFor(work);
