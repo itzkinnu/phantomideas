@@ -20,7 +20,7 @@ const Hero = () => {
   const slides = home?.hero?.slides?.length
     ? home.hero.slides
     : FALLBACK_SLIDES;
-  return <HeroSlider slides={slides} />;
+  return <HeroSlider slides={slides} hideLogo />;
 };
 
 export default Hero;

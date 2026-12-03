@@ -59,11 +59,13 @@ const SlideBackground = ({ slide, active, priority }) => {
 };
 
 // Shared by the home hero and the Work showreel. `swatLogo` shows the SWAT wordmark on slides
-// without a logo of their own; `className` carries the section's outer spacing.
+// without a logo of their own; `hideLogo` drops the logo altogether and sits the call to action at the
+// bottom of the banner; `className` carries the section's outer spacing.
 const HeroSlider = ({
   slides,
   id = "swat",
   swatLogo = true,
+  hideLogo = false,
   className = "lg:mb-[min(3.18vw,61px)]",
 }) => {
   const [position, setPosition] = useState(0);
@@ -104,30 +106,43 @@ const HeroSlider = ({
       ))}
       <div className="absolute inset-0 -z-10 bg-black/40" aria-hidden="true" />
 
-      <div className="px-6 py-16 sm:px-10 sm:py-20 lg:pb-0 lg:pl-[6.44%] lg:pr-[6.44%] lg:pt-[12.83%]">
-        <FadeIn className="grid">
-          {slides.map((slide, i) => (
-            <div
-              key={i}
-              aria-hidden={i !== index}
-              className={`col-start-1 row-start-1 transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
-            >
-              {slide.logo?.url ? (
-                <Image
-                  src={slide.logo.url}
-                  alt={slide.logo.alt}
-                  width={530}
-                  height={120}
-                  className="h-auto w-56 sm:w-72 lg:w-[29.39%]"
-                />
-              ) : (
-                swatLogo && <SwatLogo className="w-56 sm:w-72 lg:w-[29.39%]" />
-              )}
-            </div>
-          ))}
-        </FadeIn>
+      <div
+        className={
+          hideLogo
+            ? "flex min-h-[70vw] flex-col justify-end px-6 pb-10 sm:min-h-[50vw] sm:px-10 sm:pb-14 lg:absolute lg:inset-x-0 lg:bottom-0 lg:min-h-0 lg:px-[6.44%] lg:pb-[6%]"
+            : "px-6 py-16 sm:px-10 sm:py-20 lg:pb-0 lg:pl-[6.44%] lg:pr-[6.44%] lg:pt-[12.83%]"
+        }
+      >
+        {!hideLogo && (
+          <FadeIn className="grid">
+            {slides.map((slide, i) => (
+              <div
+                key={i}
+                aria-hidden={i !== index}
+                className={`col-start-1 row-start-1 transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+              >
+                {slide.logo?.url ? (
+                  <Image
+                    src={slide.logo.url}
+                    alt={slide.logo.alt}
+                    width={530}
+                    height={120}
+                    className="h-auto w-56 sm:w-72 lg:w-[29.39%]"
+                  />
+                ) : (
+                  swatLogo && (
+                    <SwatLogo className="w-56 sm:w-72 lg:w-[29.39%]" />
+                  )
+                )}
+              </div>
+            ))}
+          </FadeIn>
+        )}
 
-        <FadeIn delay={150} className="mt-14 grid sm:mt-20 lg:mt-[11.93%]">
+        <FadeIn
+          delay={150}
+          className={`grid ${hideLogo ? "" : "mt-14 sm:mt-20 lg:mt-[11.93%]"}`}
+        >
           {slides.map((slide, i) => (
             <div
               key={i}
