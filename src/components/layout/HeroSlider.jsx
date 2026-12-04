@@ -20,13 +20,16 @@ const SlideBackground = ({ slide, active, priority }) => {
   const videoRef = useRef(null);
   const { background_image: image, background_video: video } = slide;
 
-  // Only the visible slide's video plays
+  // Only the visible slide's video plays. Re-run when the video itself changes: the live API data can
+  // swap an image slide for a video after mount, and Safari/Chrome need the element itself muted first.
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+    el.defaultMuted = true;
+    el.muted = true;
     if (active) el.play().catch(() => {});
     else el.pause();
-  }, [active]);
+  }, [active, video?.url]);
 
   if (video?.url) {
     return (
@@ -34,6 +37,7 @@ const SlideBackground = ({ slide, active, priority }) => {
         ref={videoRef}
         src={video.url}
         poster={video.poster?.url || undefined}
+        autoPlay
         muted
         loop
         playsInline
