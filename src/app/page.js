@@ -1,6 +1,5 @@
 import Hero from "@/components/layout/Hero";
 import FeaturedWork from "@/components/sections/FeaturedWork";
-import Beliefs from "@/components/sections/Beliefs";
 import Container from "@/components/ui/Container";
 import { getHome } from "@/lib/api";
 import { HomeProvider } from "@/lib/live";
@@ -14,7 +13,6 @@ export default async function Home() {
       <HomeProvider initial={home}>
         <Hero />
         <FeaturedWork />
-        <Beliefs />
       </HomeProvider>
     </Container>
   );
